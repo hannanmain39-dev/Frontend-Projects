@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PixelCraft: a demo landing page for a web design studio.">
+  <title>PixelCraft | Web Design Studio</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    .js .reveal { opacity: 0; transform: translateY(40px); }
+    .reveal { transition: opacity .8s ease, transform .8s ease, translate .3s ease, border-color .3s ease; }
+    .js .reveal.show { opacity: 1; transform: none; }
+    .rise { animation: rise .9s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+    .gradient-text {
+      background: linear-gradient(90deg, #34d399, #22d3ee, #a78bfa, #34d399);
+      background-size: 300% 100%; -webkit-background-clip: text; background-clip: text;
+      color: transparent; animation: shine 6s linear infinite;
+    }
+    @keyframes shine { to { background-position: 300% 0; } }
+    .blob { position: absolute; border-radius: 9999px; filter: blur(80px); opacity: .3; animation: float 9s ease-in-out infinite alternate; }
+    @keyframes float { to { transform: translate(60px, 40px) scale(1.2); } }
+    .tilt { transition: transform .15s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+    body.locked > :not(#register):not(script) { display: none !important; }
+  </style>
+</head>
+<body class="locked bg-slate-950 text-slate-200 antialiased">
+
+  <div id="register" class="flex min-h-screen items-center justify-center px-5 py-10">
+  <div class="rise w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-xl shadow-emerald-500/10">
+    <h1 id="authTitle" class="text-center text-2xl font-bold text-white">Create your account</h1>
+    <p class="mt-2 text-center text-sm text-slate-400">Demo only. Do not use a real password.</p>
+
+    <form id="registerForm" class="mt-8 space-y-4">
+      <label id="nameField" class="block">Name
+        <input id="name" required pattern=".*\S.*" autocomplete="name" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-3">
+      </label>
+      <label class="block">Email
+        <input id="email" type="email" required autocomplete="email" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-3">
+      </label>
+      <label class="block">Password
+        <input id="password" type="password" required minlength="6" autocomplete="off" class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 p-3">
+      </label>
+      <button class="w-full rounded-lg bg-emerald-500 py-3 font-semibold text-slate-950 hover:bg-emerald-400" id="submitBtn">Register</button>
+      <p id="authError" role="alert" class="text-center text-sm text-red-400"></p>
+    </form>
+
+    <button id="switchMode" type="button" hidden class="mt-4 w-full text-sm text-emerald-400 underline"></button>
+
+    <button id="guest" class="mt-4 w-full text-sm text-slate-400 underline hover:text-emerald-400">Continue as guest</button>
+  </div>
+  </div>
+
+  <div id="progress" class="fixed left-0 top-0 z-20 h-1 w-0 bg-emerald-400"></div>
+
+  <header class="sticky top-0 z-10 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-5 py-4">
+      <a href="#home" class="text-xl font-bold text-white">Pixel<span class="text-emerald-400">Craft</span></a>
+      <button id="menuBtn" class="rounded border border-slate-700 px-3 py-1 md:hidden" aria-controls="menu" aria-expanded="false">Menu</button>
+      <ul id="menu" class="hidden w-full flex-col gap-4 pt-4 md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:pt-0">
+        <li><a href="#services" class="hover:text-emerald-400">Services</a></li>
+        <li><a href="#process" class="hover:text-emerald-400">Process</a></li>
+        <li><a href="#pricing" class="hover:text-emerald-400">Pricing</a></li>
+        <li><a href="#contact" class="hover:text-emerald-400">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="relative overflow-hidden">
+      <div class="blob left-10 top-10 h-72 w-72 bg-emerald-500" aria-hidden="true"></div>
+      <div class="blob bottom-10 right-10 h-72 w-72 bg-violet-500" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-4xl px-5 py-28 text-center md:py-40">
+      <p class="rise mb-4 font-medium text-emerald-400">Web Design Studio</p>
+      <h1 class="rise [animation-delay:150ms] text-4xl font-extrabold leading-tight text-white md:text-6xl">Websites that help your <span class="gradient-text">business grow</span></h1>
+      <p class="rise [animation-delay:300ms] mx-auto mt-6 max-w-2xl text-lg text-slate-400">We design fast, clean and mobile-friendly websites for small businesses.</p>
+      <div class="rise [animation-delay:450ms] mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+        <a href="#contact" class="rounded-lg bg-emerald-500 px-6 py-3 font-semibold text-slate-950 hover:bg-emerald-400">Start a project</a>
+        <a href="#services" class="rounded-lg border border-slate-700 px-6 py-3 font-semibold hover:border-emerald-400">Our services</a>
+      </div>
+      </div>
+    </section>
+
+    <section class="border-y border-slate-800 py-10">
+      <div class="reveal mx-auto grid max-w-4xl gap-8 px-5 text-center sm:grid-cols-3">
+        <div><p class="text-4xl font-bold text-white"><span data-count="3">3</span></p><p class="text-slate-400">Core services</p></div>
+        <div><p class="text-4xl font-bold text-white"><span data-count="2">2</span></p><p class="text-slate-400">Simple plans</p></div>
+        <div><p class="text-4xl font-bold text-white"><span data-count="100">100</span>%</p><p class="text-slate-400">Responsive layouts</p></div>
+      </div>
+    </section>
+
+    <section id="services" class="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
+      <h2 class="reveal text-center text-3xl font-bold text-white">Services</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <article class="reveal rounded-xl border border-slate-800 bg-slate-900 p-6 hover:-translate-y-2 hover:border-emerald-500">
+          <h3 class="text-xl font-semibold text-white">Web Design</h3>
+          <p class="mt-3 text-slate-400">Modern layouts that match your brand and look good on every screen.</p>
+        </article>
+        <article class="reveal rounded-xl border border-slate-800 bg-slate-900 p-6 hover:-translate-y-2 hover:border-emerald-500">
+          <h3 class="text-xl font-semibold text-white">Development</h3>
+          <p class="mt-3 text-slate-400">Clean, fast code built with HTML, Tailwind, JavaScript and React.</p>
+        </article>
+        <article class="reveal rounded-xl border border-slate-800 bg-slate-900 p-6 hover:-translate-y-2 hover:border-emerald-500">
+          <h3 class="text-xl font-semibold text-white">Automation</h3>
+          <p class="mt-3 text-slate-400">n8n workflows that handle emails, leads and repeated tasks.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="process" class="scroll-mt-20 bg-slate-900 py-20">
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="reveal text-center text-3xl font-bold text-white">How we work</h2>
+        <ol class="mt-10 grid gap-8 text-center md:grid-cols-3">
+          <li class="reveal"><span class="text-4xl font-bold text-emerald-400">1</span><h3 class="mt-2 font-semibold text-white">Plan</h3><p class="text-slate-400">We learn your goals.</p></li>
+          <li class="reveal"><span class="text-4xl font-bold text-emerald-400">2</span><h3 class="mt-2 font-semibold text-white">Build</h3><p class="text-slate-400">We design and develop.</p></li>
+          <li class="reveal"><span class="text-4xl font-bold text-emerald-400">3</span><h3 class="mt-2 font-semibold text-white">Launch</h3><p class="text-slate-400">We test and go live.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="pricing" class="mx-auto max-w-4xl scroll-mt-20 px-5 py-20">
+      <h2 class="reveal text-center text-3xl font-bold text-white">Pricing</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <article class="reveal"><div class="tilt h-full rounded-xl border border-slate-800 p-8">
+          <h3 class="text-xl font-semibold text-white">Starter</h3>
+          <p class="mt-3 text-4xl font-bold text-white">$199</p>
+          <ul class="mt-5 space-y-2 text-slate-400"><li>One page website</li><li>Responsive design</li><li>Contact form</li></ul>
+        </div></article>
+        <article class="reveal"><div class="tilt h-full rounded-xl border-2 border-emerald-500 p-8 shadow-lg shadow-emerald-500/20">
+          <h3 class="text-xl font-semibold text-white">Business</h3>
+          <p class="mt-3 text-4xl font-bold text-white">$499</p>
+          <ul class="mt-5 space-y-2 text-slate-400"><li>Up to five pages</li><li>Basic SEO setup</li><li>One automation workflow</li></ul>
+        </div></article>
+      </div>
+    </section>
+
+    <section id="faq" class="mx-auto max-w-2xl scroll-mt-20 px-5 py-20">
+      <h2 class="reveal text-center text-3xl font-bold text-white">FAQ</h2>
+      <div class="mt-10 space-y-4">
+        <details class="reveal rounded-lg border border-slate-800 bg-slate-900 p-5">
+          <summary class="cursor-pointer font-semibold text-white">How long does a website take?</summary>
+          <p class="mt-3 text-slate-400">It depends on the number of pages and how quickly content is ready.</p>
+        </details>
+        <details class="reveal rounded-lg border border-slate-800 bg-slate-900 p-5">
+          <summary class="cursor-pointer font-semibold text-white">Will it work on mobile?</summary>
+          <p class="mt-3 text-slate-400">Yes. Every layout is designed for phones, tablets and desktops.</p>
+        </details>
+        <details class="reveal rounded-lg border border-slate-800 bg-slate-900 p-5">
+          <summary class="cursor-pointer font-semibold text-white">Can you add automation?</summary>
+          <p class="mt-3 text-slate-400">Yes. We can connect your forms to n8n workflows.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" class="mx-auto max-w-xl scroll-mt-20 px-5 py-20">
+      <h2 class="reveal text-center text-3xl font-bold text-white">Contact us</h2>
+      <form id="contactForm" class="reveal mt-10 space-y-4">
+        <label class="block">Name
+          <input name="name" required class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 p-3">
+        </label>
+        <label class="block">Email
+          <input type="email" name="email" required class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 p-3">
+        </label>
+        <label class="block">Message
+          <textarea name="message" rows="4" required class="mt-1 w-full rounded-lg border border-slate-700 bg-slate-900 p-3"></textarea>
+        </label>
+        <button class="w-full rounded-lg bg-emerald-500 py-3 font-semibold text-slate-950 hover:bg-emerald-400">Send message</button>
+        <p id="formStatus" role="status" class="text-center text-emerald-400"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 py-8 text-center text-sm text-slate-500">
+    PixelCraft is a demo project built by Hanan.
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const menu = document.getElementById("menu");
+
+    function setMenu(open) {
+      menu.classList.toggle("hidden", !open);
+      menu.classList.toggle("flex", open);
+      menuBtn.setAttribute("aria-expanded", open);
+    }
+
+    menuBtn.addEventListener("click", () => setMenu(menu.classList.contains("hidden")));
+    menu.addEventListener("click", (e) => {
+      if (e.target.tagName === "A") setMenu(false);
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("formStatus").textContent =
+        "Demo form: your input is valid, but no message was sent.";
+      e.target.reset();
+    });
+
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Reveal elements on scroll
+    document.documentElement.classList.add("js");
+    const revealer = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+        setTimeout(() => e.target.classList.add("show"), i * 150);
+        revealer.unobserve(e.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
+
+    // Count-up numbers
+    const counter = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach(({ target }) => {
+        counter.unobserve(target);
+        if (calm) return;
+        const end = Number(target.dataset.count);
+        let start;
+        requestAnimationFrame(function step(time) {
+          start ??= time;
+          const t = Math.min((time - start) / 1500, 1);
+          target.textContent = Math.round(end * t);
+          if (t < 1) requestAnimationFrame(step);
+        });
+      });
+    });
+    document.querySelectorAll("[data-count]").forEach((el) => counter.observe(el));
+
+    // Scroll progress bar
+    addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      document.getElementById("progress").style.width = (scrollY / max) * 100 + "%";
+    }, { passive: true });
+
+    // 3D tilt on pricing cards
+    if (!calm) {
+      document.querySelectorAll(".tilt").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(700px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg)`;
+        });
+        card.addEventListener("mouseleave", () => (card.style.transform = ""));
+      });
+    }
+  </script>
+  <script>
+    // First visit: register. Next visits: login. Front-end demo only.
+    const KEY = "pixelcraftUser";
+    const $ = (id) => document.getElementById(id);
+    let mode = "register";
+
+    function getAccount() {
+      try {
+        const user = JSON.parse(localStorage.getItem(KEY));
+        return user?.hash ? user : null;
+      } catch {
+        return null;
+      }
+    }
+
+    // Store a hash, never the plain password
+    async function hashPassword(email, password) {
+      const data = new TextEncoder().encode(email + ":" + password);
+      const buffer = await crypto.subtle.digest("SHA-256", data);
+      return [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function setMode(next) {
+      mode = next;
+      const login = mode === "login";
+      $("authTitle").textContent = login ? "Welcome back" : "Create your account";
+      $("submitBtn").textContent = login ? "Login" : "Register";
+      $("nameField").hidden = login;
+      $("name").disabled = login;
+      $("authError").textContent = "";
+      $("switchMode").hidden = !getAccount();
+      $("switchMode").textContent = login ? "Create a new account" : "I already have an account";
+    }
+
+    function openSite() {
+      $("registerForm").reset();
+      $("register").hidden = true;
+      document.body.classList.remove("locked");
+      scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    $("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("email").value.trim().toLowerCase();
+      const hash = await hashPassword(email, $("password").value);
+
+      if (mode === "login") {
+        const user = getAccount();
+        if (user?.email !== email || user.hash !== hash) {
+          $("authError").textContent = "Wrong email or password.";
+          return;
+        }
+      } else {
+        try {
+          localStorage.setItem(KEY, JSON.stringify({ name: $("name").value.trim(), email, hash }));
+        } catch {}
+      }
+      openSite();
+    });
+
+    $("switchMode").addEventListener("click", () => setMode(mode === "login" ? "register" : "login"));
+    $("guest").addEventListener("click", openSite);
+
+    // Ask for login again when the user returns with the Back button
+    addEventListener("pageshow", (e) => {
+      if (e.persisted) location.reload();
+    });
+
+    setMode(getAccount() ? "login" : "register");
+  </script>
+
+</body>
+</html>
