@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Search App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎬 Movie Search</h1>
+    <nav>
+      <button id="searchTab" class="tab active">Search</button>
+      <button id="favTab" class="tab">Favorites (<span id="favCount">0</span>)</button>
+      <button id="keyBtn" class="tab">API Key</button>
+    </nav>
+  </header>
+
+  <main>
+    <form id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Movie ka naam likhein..." aria-label="Movie name" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+
+    <p id="status" role="status">Kam az kam 3 characters likhein.</p>
+    <div id="grid" class="grid"></div>
+    <button id="loadMore" class="load-more" hidden>Load more</button>
+  </main>
+
+  <dialog id="detailsDialog">
+    <button class="close" aria-label="Close">✕</button>
+    <div id="details"></div>
+  </dialog>
+
+  <dialog id="keyDialog">
+    <form id="keyForm">
+      <h2>OMDb API Key</h2>
+      <p>Free key <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">omdbapi.com</a> se lein, email activate karein, phir yahan paste karein. Key sirf aap ke browser mein save hoti hai.</p>
+      <input id="keyInput" required aria-label="API key" placeholder="e.g. 1a2b3c4d">
+      <div class="row">
+        <button type="submit">Save</button>
+        <button type="button" id="keyCancel" class="secondary">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="javascript.js"></script>
+</body>
+</html>
